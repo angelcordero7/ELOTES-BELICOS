@@ -1,0 +1,276 @@
+body {
+    background-color: #000000;
+    font-family: Arial, sans-serif;
+}
+
+.contenedor{
+    position: relative;
+    width: 90%;
+    top: 50px;
+    margin: 0 auto;
+}
+
+.imagen{
+    width: 150px;
+    height: 150px;
+}
+
+/* CONFIGURACION GENERAL */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #fff7f7;
+    color: rgb(0, 0, 0);
+    font-family: Arial, sans-serif;
+}
+
+/* NAVEGACION */
+.navbar-elotes {
+    background: #000000;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar-elotes h2 {
+    color: #fdfafa;
+    font-size: 28px;
+}
+
+.enlaces a {
+    color: rgb(255, 248, 248);
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.enlaces a:hover {
+    color: #fff8f8;
+}
+
+/* INICIO */
+.inicio {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 60px 5%;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.texto-inicio {
+    max-width: 450px;
+}
+
+.texto-inicio h1 {
+    color: #000000;
+    font-size: 55px;
+}
+
+.texto-inicio h2 {
+    font-size: 27px;
+}
+
+.texto-inicio p {
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.imagen-inicio img {
+    width: 400px;
+    max-width: 100%;
+    border-radius: 25px;
+    border: 5px solid #000000;
+}
+
+/* BOTONES */
+.boton {
+    display: inline-block;
+    background: #000000;
+    color: #fffaf8;
+    padding: 14px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.boton:hover {
+    background: #080706;
+}
+
+/* MENU */
+.menu {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.menu h1 {
+    color: #fffbfb;
+    font-size: 40px;
+}
+
+.contenedor-productos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.producto {
+    background: #000000;
+    border: 3px solid #ffcc00;
+    border-radius: 20px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-8px);
+}
+
+.producto img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.producto h2 {
+    color: #ffcc00;
+    padding: 0 8px;
+}
+
+/* FECHAS */
+.fechas {
+    background: #fff0d0;
+    color: #4e63dc;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.fechas h1 {
+    font-size: 35px;
+    color: #a94b00;
+}
+
+.fechas form {
+    max-width: 450px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.fechas input,
+.fechas select {
+    padding: 14px;
+    border: 2px solid #d89b25;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.mensaje {
+    background: #ffcc00;
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 450px;
+    margin: 20px auto;
+    color: #251408;
+    font-weight: bold;
+}
+
+/* CONTACTO */
+.contacto {
+    padding: 50px 20px;
+    text-align: center;
+    background: #382014;
+}
+
+.contacto h1 {
+    color: #ffcc00;
+    font-size: 40px;
+}
+
+.datos-contacto h2 {
+    color: #ffcc00;
+    margin-top: 30px;
+}
+
+.datos-contacto p {
+    font-size: 22px;
+}
+
+.boton-whatsapp {
+    display: inline-block;
+    background: #20bd5a;
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* PIE DE PAGINA */
+.footer {
+    background: #41bbf0;
+    color: #241307;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.footer h1 {
+    font-size: 40px;
+}
+
+.redes {
+    margin: 25px;
+}
+
+.redes a {
+    background: #251408;
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 20px;
+    margin: 5px;
+    display: inline-block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .contenedor-productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .inicio {
+        text-align: center;
+    }
+
+    .texto-inicio h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 500px) {
+    .contenedor-productos {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar-elotes {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .enlaces a {
+        display: inline-block;
+    }
+}

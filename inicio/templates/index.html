@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Elotes Deliciosos
+{% endblock %}
+
+{% block content %}
+
+<!-- MENU DE NAVEGACION -->
+<nav class="navbar-elotes">
+    <h2>🌽  Elotes belicos</h2>
+
+    <div class="enlaces">
+        <a href="#inicio">Inicio</a>
+        <a href="#menu">Menú</a>
+        <a href="#fechas">Fechas</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio" class="inicio">
+
+    <div class="texto-inicio">
+        <h1>¡ Elotes belicos!</h1>
+
+        <h2>El antojo perfecto en cada bocado</h2>
+
+        <p>
+            Disfruta de los mejores elotes preparados
+            con tus ingredientes favoritos.
+        </p>
+
+        <a href="#menu" class="boton">
+            Ver especialidades
+        </a>
+    </div>
+
+    <div class="imagen-inicio">
+        <img src="{% static 'img/belico.jpg' %}"
+             alt="Elote preparado">
+    </div>
+
+</section>
+
+<!-- MENU DE ESPECIALIDADES -->
+<section id="menu" class="menu">
+
+    <h1>Menú Especialidades</h1>
+
+    <p>¡Elige tu favorito!</p>
+
+    <div class="contenedor-productos">
+
+        <div class="producto">
+            <img src="{% static 'img/chetos.jpg' %}"
+                 alt="Elote con Cheetos">
+
+            <h2>Cubierta de Cheetos</h2>
+
+            <p>Elote con queso, crema y Cheetos.</p>
+        </div>
+
+        <div class="producto">
+            <img src="{% static 'img/takis.jpg' %}"
+                 alt="Elote con Takis">
+
+            <h2>Cubierta de Takis</h2>
+
+            <p>Elote con queso, crema y Takis.</p>
+        </div>
+
+        <div class="producto">
+            <img src="{% static 'img/doritos.jpg' %}"
+                 alt="Elote con Doritos">
+
+            <h2>Con Doritos</h2>
+
+            <p>Elote preparado con Doritos triturados.</p>
+        </div>
+
+        <div class="producto">
+            <img src="{% static 'img/queso.jpg' %}"
+                 alt="Elote con queso y chile">
+
+            <h2>Queso y Chile</h2>
+
+            <p>Elote con queso, chile y limón.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FECHAS DISPONIBLES -->
+<section id="fechas" class="fechas">
+
+    <h1>📅 Fechas Disponibles</h1>
+
+    <p>
+        Selecciona una fecha y realiza tu reservación.
+    </p>
+
+    {% if mensaje %}
+        <div class="mensaje">
+            {{ mensaje }}
+        </div>
+    {% endif %}
+
+    {% if fechas %}
+
+    <form action="{% url 'reservar' %}" method="POST">
+
+        {% csrf_token %}
+
+        <label>Nombre:</label>
+
+        <input type="text"
+               name="nombre"
+               placeholder="Escribe tu nombre"
+               maxlength="100"
+               required>
+
+        <label>Selecciona una fecha:</label>
+
+        <select name="fecha" required>
+
+            <option value="">Selecciona una fecha</option>
+
+            {% for fecha in fechas %}
+
+                <option value="{{ fecha.id }}">
+                    {{ fecha.fecha|date:"d/m/Y" }}
+                    - {{ fecha.hora|time:"H:i" }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit" class="boton">
+            Reservar fecha
+        </button>
+
+    </form>
+
+    {% else %}
+
+        <p>Por el momento no hay fechas disponibles.</p>
+
+    {% endif %}
+
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+
+    <h1>Contacto</h1>
+
+    <div class="datos-contacto">
+
+        <h2>📱 WhatsApp</h2>
+
+        <p>+52 56 4140 1958</p>
+
+        <a href="https://wa.me/525641401958?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20sus%20elotes"
+           target="_blank"
+           class="boton-whatsapp">
+            Contactar por WhatsApp
+        </a>
+
+        <h2>📍 Dirección</h2>
+
+        <p>Av. El Sol y Nezahualcóyotl</p>
+
+    </div>
+
+</section>
+
+<!-- REDES SOCIALES -->
+<footer class="footer">
+
+    <h1>¡Te esperamos!</h1>
+
+    <p>Síguenos en nuestras redes sociales</p>
+
+    <div class="redes">
+
+        <a href="https://www.facebook.com/"
+           target="_blank">Facebook</a>
+
+        <a href="https://www.instagram.com/"
+           target="_blank">Instagram</a>
+
+        <a href="https://www.tiktok.com/"
+           target="_blank">TikTok</a>
+
+    </div>
+
+    <p>© 2026  Chente Elotes</p>
+
+</footer>
+
+{% endblock %}
